@@ -1,0 +1,31 @@
+{
+  "name": "osobny-dennik",
+  "version": "1.0.0",
+  "description": "Prototyp webovej aplikácie Osobný denník (PWA)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed.js",
+    "start:hosting": "node --disable-warning=ExperimentalWarning scripts/seed.js --if-empty && node --disable-warning=ExperimentalWarning server.js",
+    "test:gui": "playwright test",
+    "test:gui:report": "playwright show-report",
+    "test:report": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-report/api-junit.xml test/*.test.js && playwright test"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "^13.3.0",
+    "@simplewebauthn/server": "^13.3.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.22.3",
+    "nodemailer": "^10.1.0",
+    "pdfkit": "^0.20.2",
+    "ws": "^8.22.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}

@@ -1,0 +1,13 @@
+# Nasadenie na Render.com (Blueprint): New → Blueprint → vybrať tento repozitár.
+# Verejná adresa (napr. https://osobny-dennik.onrender.com) sa do aplikácie doplní sama.
+services:
+  - type: web
+    name: osobny-dennik
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run start:hosting
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.20.0
